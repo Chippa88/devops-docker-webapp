@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+  index.html — The web app inside our Docker container
+  This is intentionally simple — the point is the Docker infrastructure,
+  not the app itself. In a real scenario, this would be a React app,
+  a Python Flask app, or a Node.js app. The Dockerfile and process
+  would be nearly identical.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The title that appears in the browser tab -->
+    <title>DevOps Home Lab — Project 2</title>
+    <style>
+        /* CSS: styling rules. property: value; format */
+        body {
+            /* Remove default browser margins */
+            margin: 0;
+            /* Use a system font stack — looks good on all operating systems */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            /* Dark background color */
+            background: #0a0b0f;
+            /* White text */
+            color: #ffffff;
+            /* Center content vertically and horizontally */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Fill the full viewport height */
+            min-height: 100vh;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+        .badge {
+            /* Small pill-shaped label */
+            display: inline-block;
+            background: #6c63ff22;
+            border: 1px solid #6c63ff44;
+            color: #6c63ff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: 48px; letter-spacing: -2px; margin: 0 0 16px; }
+        p { color: #718096; font-size: 18px; margin: 0 0 32px; }
+        .info-grid {
+            display: grid;
+            /* auto-fit: fill as many columns as fit. minmax: each at least 200px */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .info-card {
+            background: #13151c;
+            border: 1px solid #1e2030;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .info-card .label { font-size: 12px; color: #4a5568; text-transform: uppercase; margin-bottom: 8px; }
+        .info-card .value { font-size: 20px; font-weight: 700; color: #6c63ff; }
+        .status { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 32px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+        /* @keyframes defines an animation. 'pulse' fades in and out */
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">🐋 Running in Docker</div>
+        <h1>It works.</h1>
+        <p>This page is being served from inside a Docker container by nginx.</p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="label">Container</div>
+                <div class="value">nginx:alpine</div>
+            </div>
+            <div class="info-card">
+                <div class="label">Port</div>
+                <div class="value">80 → 8080</div>
+            </div>
+            <div class="info-card">
+                <div class="label">Project</div>
+                <div class="value">#2 of 6</div>
+            </div>
+            <div class="info-card">
+                <div class="label">Author</div>
+                <div class="value">Chip Sineath</div>
+            </div>
+        </div>
+
+        <div class="status">
+            <div class="dot"></div>
+            <span style="color: #4ade80; font-size: 14px;">Container healthy</span>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: runs in the browser (client-side)
+        // This updates the page with live info from the browser itself
+        
+        // document.querySelector: finds an HTML element matching a CSS selector
+        // We find all elements with class "value" inside "info-card" elements
+        
+        // Display current timestamp to show the page is live
+        const cards = document.querySelectorAll('.info-card');
+        // Add a card showing when the page loaded
+        const timeCard = document.createElement('div');
+        timeCard.className = 'info-card';
+        // innerHTML sets the HTML content of an element
+        timeCard.innerHTML = `
+            <div class="label">Loaded at</div>
+            <div class="value" style="font-size:14px">${new Date().toLocaleTimeString()}</div>
+        `;
+        // querySelector finds the first matching element
+        document.querySelector('.info-grid').appendChild(timeCard);
+    </script>
+</body>
+</html>
